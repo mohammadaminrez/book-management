@@ -1,11 +1,27 @@
+// Brand palette. The bright coral is the brand's signature colour; the deeper
+// shades carry text and buttons, since #ff5039 is too light for white text
+// (3.3:1) or for text on the page background (3.1:1).
+$coral-50: #fff1ef;
+$coral-500: #ff5039;
+$coral-600: #c4321c; // 5.5:1 with white, 5.3:1 on the page background
+$coral-700: #a8291a; // 6.4:1 on coral-50
+
+$slate-50: #f8fafc;
+$slate-200: #e2e8f0;
+$slate-500: #64748b; // 4.6:1 on the page background
+$slate-900: #0f172a;
+
+$red-700: #b91c1c; // 6.2:1 on the page background
+
+// Semantic tokens: theme.scss turns each one into a --color-* custom property.
 $theme: (
-  "primary":       #ff5039,
-  "primary-dark":  #d63a24,
-  "primary-soft":  #fff1ef,
+  "primary":       $coral-600,
+  "primary-dark":  $coral-700,
+  "primary-soft":  $coral-50,
   "surface":       #ffffff,
-  "background":    #f8fafc,
-  "border":        #e2e8f0,
-  "text":          #0f172a,
-  "text-muted":    #64748b,
-  "danger":        #dc2626,
+  "background":    $slate-50,
+  "border":        $slate-200,
+  "text":          $slate-900,
+  "text-muted":    $slate-500,
+  "danger":        $red-700,
 );
