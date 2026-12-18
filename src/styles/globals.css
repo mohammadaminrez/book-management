@@ -13,7 +13,44 @@
 }
 
 @layer base {
+  html {
+    color-scheme: light;
+    /* Keeps focused fields and anchors clear of the screen edge when scrolled to. */
+    scroll-padding-block: 1rem;
+  }
+
   body {
-    @apply min-h-dvh bg-background text-text antialiased;
+    @apply min-h-dvh bg-background text-base/relaxed text-text antialiased;
+    /* Long words and URLs wrap instead of pushing the page sideways on phones. */
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply leading-tight;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-primary-soft text-primary-dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
