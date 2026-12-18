@@ -3,6 +3,13 @@ import { searchBooks } from './services/booksService'
 import { normalizeBook } from './utils/normalizeBook'
 import { DEFAULT_PAGE_SIZE, PAGE_SIZES } from '@/utils/constants'
 
+// Google Books stops returning results after about the first 1,000,
+// even when `totalItems` reports more, so pages past that come back empty.
+const MAX_REACHABLE_RESULTS = 1000
+
+const lastReachablePage = (totalItems, pageSize) =>
+  Math.ceil(Math.min(totalItems, MAX_REACHABLE_RESULTS) / pageSize)
+
 const initialState = {
   query: '',
   page: 1,
@@ -51,7 +58,9 @@ const booksSlice = createSlice({
       }
     },
     setPage(state, { payload }) {
-      state.page = Math.max(1, Math.floor(payload))
+      // Never ask for a page Google won't return.
+      const maxPage = lastReachablePage(MAX_REACHABLE_RESULTS, state.pageSize)
+      state.page = Math.min(maxPage, Math.max(1, Math.floor(payload)))
     },
     setPageSize(state, { payload }) {
       state.pageSize = PAGE_SIZES.includes(payload) ? payload : DEFAULT_PAGE_SIZE
@@ -108,6 +117,6 @@ export const selectTotalItems = (state) => state.books.totalItems
 export const selectBooksStatus = (state) => state.books.status
 export const selectBooksError = (state) => state.books.error
 export const selectTotalPages = (state) =>
-  Math.ceil(state.books.totalItems / state.books.pageSize)
+  lastReachablePage(state.books.totalItems, state.books.pageSize)
 
 export default booksSlice.reducer
