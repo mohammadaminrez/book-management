@@ -17,7 +17,9 @@ Set `VITE_BOOKS_API_KEY` in `.env` (see `.env.example`); without a key, Google's
 
 ## Lighthouse
 
-Lighthouse 13.9.0 on the production build (`vite preview`), 2026-12-18. Scores are mobile / desktop.
+Lighthouse 13.9.0 on the production build, 2026-12-18. Mobile / desktop.
+
+Before:
 
 | Category         | Home      | Book detail |
 |------------------|:---------:|:-----------:|
@@ -25,5 +27,14 @@ Lighthouse 13.9.0 on the production build (`vite preview`), 2026-12-18. Scores a
 | Accessibility    | 100 / 100 | 100 / 100   |
 | Best Practices   | 100 / 100 | 100 / 100   |
 | SEO              | 82 / 82   | 83 / 83     |
+| Agentic Browsing | 50 / 50   | 50 / 50     |
 
-Mobile LCP: home 0.8 s, book detail 3.1 s (the cover image only starts loading after the API call returns). TBT 0–10 ms, CLS 0 on both.
+After:
+
+| Category         | Home      | Book detail |
+|------------------|:---------:|:-----------:|
+| Performance      | 100 / 100 | 94 / 97     |
+| Accessibility    | 100 / 100 | 100 / 100   |
+| Best Practices   | 100 / 100 | 100 / 100   |
+| SEO              | 100 / 100 | 100 / 100   |
+| Agentic Browsing | 100 / 100 | 100 / 100   |
