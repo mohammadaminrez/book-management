@@ -39,6 +39,12 @@
     text-wrap: pretty;
   }
 
+  /* Tailwind v4 gives buttons the default arrow cursor; show the hand on ones that work. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
   ::selection {
     @apply bg-primary-soft text-primary-dark;
   }
