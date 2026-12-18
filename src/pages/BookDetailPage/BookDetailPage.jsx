@@ -35,12 +35,10 @@ const formatDate = (value) => {
   })
 }
 
-// Google sends http:// links; also build one from the id if the book has none.
+// Build the link from the id. The API's infoLink often points to a Google Play
+// page, which shows a 404 when the book isn't sold in the visitor's country.
 const googleBooksUrl = (book) =>
-  (book.infoLink || `https://books.google.com/books?id=${encodeURIComponent(book.id)}`).replace(
-    /^http:\/\//i,
-    'https://',
-  )
+  `https://books.google.com/books?id=${encodeURIComponent(book.id)}`
 
 const showPlaceholderCover = (event) => {
   const img = event.currentTarget
