@@ -57,7 +57,7 @@ export default function BookList({ className = '' }) {
       // While the next page loads, the old cards stay, faded, so the layout doesn't jump.
       <ul
         aria-busy={loading}
-        className={`grid gap-3 transition-opacity sm:grid-cols-2 sm:gap-4 ${loading ? 'opacity-50' : ''}`}
+        className={`grid grid-cols-1 gap-3 transition-opacity sm:grid-cols-2 sm:gap-4 ${loading ? 'opacity-50' : ''}`}
       >
         {books.map((book, index) => (
           <li key={`${book.id}-${index}`}>
