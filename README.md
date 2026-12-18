@@ -3,6 +3,8 @@
 Search books from the Google Books API and view their details.
 Built with React 19, Redux Toolkit, React Router, Vite and Tailwind.
 
+Live: https://book-management-lyart-nine.vercel.app
+
 ## Run
 
 ```bash
