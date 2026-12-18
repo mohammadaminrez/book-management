@@ -108,6 +108,7 @@ export default function BookDetailPage() {
           alt={`Cover of ${book.title}`}
           width="192"
           height="288"
+          fetchPriority="high"
           onError={showPlaceholderCover}
           className="mx-auto aspect-2/3 w-40 rounded-lg bg-primary-soft object-cover shadow-md sm:mx-0 sm:w-48"
         />

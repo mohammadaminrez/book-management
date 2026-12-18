@@ -1,0 +1,8 @@
+# Book Search
+
+> Search books from the Google Books API and view each book's cover, authors, publisher, page count and description.
+
+## Pages
+
+- [Search](/): search books by title, author or keyword, with paged results
+- [Book details](/books/{id}): one book, by its Google Books volume id
