@@ -9,6 +9,10 @@
       content="Search millions of books from Google Books and see each book's cover, authors, publisher and description."
     />
     <title>Book Search</title>
+    <!-- Open the connections to the API and the cover host while the app's JS downloads.
+         The API is called with XHR (CORS), so its preconnect needs crossorigin; covers are plain images. -->
+    <link rel="preconnect" href="https://www.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://books.google.com" />
   </head>
   <body>
     <div id="root"></div>
